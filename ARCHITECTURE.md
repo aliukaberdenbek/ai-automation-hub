@@ -1,25 +1,25 @@
 # Architecture
 
-## Release 0.1
-- Frontend: semantic HTML, CSS and vanilla JavaScript; responsive layout for iPhone/tablet/desktop.
-- Animation renderer: HTML Canvas 2D scene renderer with deterministic motion presets and reusable character records.
-- Timeline: sequential scene scheduler driven by requestAnimationFrame.
-- Persistence: versioned project JSON in browser localStorage; import/export JSON.
-- Audio preview: Web Speech API speechSynthesis, depending on voices installed on the device.
-- Video export: MediaRecorder + canvas.captureStream, selecting an MP4 MIME type only if supported, otherwise WebM. This does not provide server-side transcoding or muxed narration.
-- AI story: optional POST /api/generate; Gemini key is server-side only.
+## Current baseline
+- Frontend: semantic HTML, CSS, vanilla JavaScript; responsive iPhone/desktop UI.
+- Renderer: Canvas 2D with deterministic character shapes and procedural motion presets.
+- Timeline: sequential scene scheduler using requestAnimationFrame.
+- Persistence: versioned JSON in localStorage, import/export.
+- Speech: Web Speech API speechSynthesis, dependent on installed OS voices.
+- Video: MediaRecorder + canvas.captureStream; MP4 only if native MIME type exists, otherwise WebM. No narration muxing or server transcoding.
+- AI story: optional POST /api/generate; server-side Gemini key only.
 
 ## Planned modular architecture
-1. Project schema and migration layer
+1. Project schema/migrations and IndexedDB asset store
 2. Story/shot planning service
-3. Character identity and asset library
-4. 2D renderer adapter (Canvas now; PixiJS/OpenToonz evaluation later)
-5. Timeline and keyframe engine
-6. Audio tracks and subtitle timing
-7. FFmpeg render worker (separate infrastructure required)
-8. Job queue, task state and durable cloud storage
-9. Agent orchestration and recovery
-10. Test and deployment pipeline
+3. Character identity, reference sheets and reusable asset library
+4. Renderer adapter (Canvas baseline; PixiJS evaluation next)
+5. Keyframe/timeline engine
+6. Audio tracks, dialogue and subtitle timing
+7. FFmpeg H.264 render worker
+8. Durable cloud storage and retryable job queue
+9. Agent orchestration, project memory and recovery
+10. Automated QA and deployment checks
 
-## Engine decision
-Canvas 2D is selected for the first mobile-friendly baseline because it has no install, GPU server or paid dependency and works directly in modern browsers. It is not a replacement for Blender/OpenToonz skeletal animation. Evaluate PixiJS for richer 2D rendering and Godot/Blender for advanced rigged animation as separate stages.
+## Engine choice
+Canvas 2D is the first baseline: no install, paid dependency or GPU server, and mobile browser support. It is not equivalent to Blender/OpenToonz skeletal animation. Evaluate PixiJS for richer 2D and Godot/Blender for advanced rigging in later stages.
