@@ -35,4 +35,48 @@ function save(){localStorage.setItem(key,JSON.stringify(plans));render()}
 function render(){let el=document.getElementById('planList');document.getElementById('planCount').textContent=plans.length;if(!plans.length){el.className='empty';el.textContent='Одоогоор төлөвлөгөө алга.';return}el.className='';el.innerHTML='';plans.sort((a,b)=>(a.date||'').localeCompare(b.date||''));plans.forEach((p,i)=>{let row=document.createElement('div');row.className='planneritem';let left=document.createElement('div');let strong=document.createElement('strong');strong.textContent=p.name;let small=document.createElement('div');small.className='muted';small.textContent=(p.date||'Огноо сонгоогүй')+' · '+p.platform;left.append(strong,small);let right=document.createElement('div');right.style.display='flex';right.style.alignItems='center';right.style.gap='8px';let pill=document.createElement('span');pill.className='pill';pill.textContent=p.status;let del=document.createElement('button');del.className='btn secondary small';del.textContent='Устгах';del.onclick=()=>{plans.splice(i,1);save()};right.append(pill,del);row.append(left,right);el.append(row)})}
 document.getElementById('addPlan').onclick=()=>{let name=document.getElementById('planName').value.trim();if(!name){alert('Контентын нэрээ бичнэ үү.');return}plans.push({name,date:document.getElementById('planDate').value,platform:document.getElementById('planPlatform').value,status:document.getElementById('planStatus').value});document.getElementById('planName').value='';save()};
 document.getElementById('clearPlans').onclick=()=>{if(confirm('Бүх төлөвлөгөөг арилгах уу?')){plans=[];save()}};render();
-</script></body></html>
+</script>
+<script>
+async function callGemini(payload, output) {
+  output.textContent = "Gemini AI ажиллаж байна... Түр хүлээнэ үү.";
+  try {
+    const response = await fetch("/api/generate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || "Хүсэлт амжилтгүй боллоо (" + response.status + ").");
+    output.textContent = data.text || "Хариу ирсэнгүй.";
+  } catch (error) {
+    output.textContent = "Алдаа: " + error.message;
+  }
+}
+document.getElementById("makeIdeas").onclick = () => {
+  const topic = document.getElementById("topic").value.trim();
+  if (!topic) { alert("Сэдвээ бичнэ үү."); return; }
+  callGemini({
+    task: "ideas",
+    topic,
+    platform: document.getElementById("platform").value,
+    kind: document.getElementById("kind").value,
+    audience: document.getElementById("audience").value
+  }, document.getElementById("ideaOutput"));
+};
+document.getElementById("makeScript").onclick = () => {
+  const topic = document.getElementById("scriptTopic").value.trim();
+  if (!topic) { alert("Видео сэдвээ бичнэ үү."); return; }
+  callGemini({
+    task: "script",
+    topic,
+    duration: document.getElementById("duration").value,
+    tone: document.getElementById("tone").value,
+    language: document.getElementById("language").value
+  }, document.getElementById("scriptOutput"));
+};
+document.querySelector(".status").textContent = "● Gemini AI холболт";
+document.querySelector("#ideas .sectionhead p").textContent = "Gemini AI-аар бодит контентын санаа үүсгэнэ.";
+document.querySelector("#script .sectionhead p").textContent = "Gemini AI-аар бэлэн видео зохиол бичүүлнэ.";
+</script>
+
+</body></html>
