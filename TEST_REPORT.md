@@ -1,28 +1,24 @@
 # Test Report — 0.1.0
 
-## Automated checks
-- [x] Source files created as static HTML/CSS/JS; no package installation required.
-- [x] Existing API endpoint retained unchanged.
-- [ ] Browser automation suite not yet connected.
-- [ ] Physical iPhone Safari test not yet performed.
+## Source/build checks
+- [x] Static HTML/CSS/JS source written; no package installation/build step required.
+- [ ] Browser automation not connected.
+- [ ] Physical iPhone Safari test not performed.
 
-## Implemented, not yet independently browser-verified
-- [x] Project save/reopen (localStorage)
+## Implemented, not independently browser-verified
+- [x] Project save/reopen in localStorage
 - [x] Character create/delete
-- [x] Scene create and scene selection
-- [x] Canvas motion preview and timeline sequence
-- [x] Speech synthesis preview when browser supports it
+- [x] Scene create/select
+- [x] Canvas motion preview and sequential timeline
+- [x] Speech preview if browser supports it
 - [x] JSON import/export
-- [x] SRT/VTT generation
-- [x] MediaRecorder export when a supported codec exists
+- [x] SRT/VTT export
+- [x] MediaRecorder export if a compatible codec exists
 
-## Partially implemented
-- Story generation: AI endpoint used if configured; local outline fallback otherwise.
-- Video rendering: canvas recording, no FFmpeg transcoding or audio muxing.
-- Voice: system voice preview, no generated downloadable narration track.
+## Partial
+- Story generation: AI endpoint if configured; local outline fallback if not.
+- Video: canvas recording only; no FFmpeg transcoding or narration mix.
+- Voice: browser preview, no standalone generated audio file.
 
 ## Not implemented
-- Cloud sync, persistent background agent, skeletal rigging, lip sync, multi-track sound design, AI image/video generation, server-side H.264 MP4 rendering, 4K validation.
-
-## Release verification
-Deployment and live HTTP/UI verification must be recorded after Vercel reports READY. A successful build alone is not proof that every browser workflow works.
+Cloud sync, background agent, skeletal rigging, lip sync, multi-track audio, AI image/video generation, server-side H.264/4K render, physical iPhone QA.
