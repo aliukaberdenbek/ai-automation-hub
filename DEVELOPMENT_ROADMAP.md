@@ -1,37 +1,36 @@
 # Development Roadmap
 
-## P0 — Working mobile baseline
+## P0 — Mobile baseline
 - [x] Responsive studio navigation
 - [x] Local project persistence and JSON import/export
-- [x] Character library CRUD
-- [x] Scene CRUD and motion presets
-- [x] Canvas preview and sequential timeline playback
-- [x] Native speech preview where available
+- [x] Character profile CRUD
+- [x] Scene editor and motion presets
+- [x] Canvas preview and sequential timeline
+- [x] Device-native voice preview
 - [x] SRT/VTT export
-- [x] Browser-native video recording where supported
-- [ ] Verify on physical iPhone and supported codecs
+- [x] Browser video recording where supported
+- [ ] Physical iPhone Safari and codec QA
 
 ## P1 — Production foundation
-- [ ] IndexedDB project/assets storage and autosave recovery
-- [ ] Scene reordering, keyframe editor, undo/redo
-- [ ] Character sprite/pose asset import and rig model
-- [ ] Multi-track audio timeline and subtitle timing
+- [ ] IndexedDB storage, autosave recovery and schema migration
+- [ ] Scene reorder, undo/redo and keyframe editor
+- [ ] Character sprite/pose imports and reusable rig data
+- [ ] Multi-track audio timeline and timed subtitles
 - [ ] Automated browser tests and visual regression
-- [ ] API model/version verification and AI storyboard endpoint
+- [ ] Verify/update AI model API integration
 
 ## P2 — Advanced animation
-- [ ] PixiJS renderer evaluation and migration
+- [ ] PixiJS renderer evaluation
 - [ ] Skeletal 2D rigging and facial expression system
 - [ ] Lip-sync timing and phoneme/viseme mapping
-- [ ] Particle systems, parallax and camera tracks
+- [ ] Particles, parallax and camera tracks
 - [ ] Multi-character interaction
 
 ## P3 — Render and agent infrastructure
-- [ ] Durable cloud project storage and job queue
+- [ ] Durable cloud project storage and queue
 - [ ] FFmpeg worker for H.264 MP4, 1080p/4K and audio mixing
-- [ ] Retryable task orchestration and persistent agent state
-- [ ] Render QA, thumbnails, YouTube export presets
-- [ ] Authentication, access control and safe secret management
+- [ ] Persistent agent task orchestration and recovery
+- [ ] Render QA, thumbnails and YouTube export presets
+- [ ] Authentication and access control
 
-## Cost gates
-All local browser features remain free. Any hosted AI credits, paid APIs, GPU or paid storage require explicit approval before use.
+All local browser features remain free. Hosted AI credits, paid APIs, GPU, or paid storage require explicit approval.
